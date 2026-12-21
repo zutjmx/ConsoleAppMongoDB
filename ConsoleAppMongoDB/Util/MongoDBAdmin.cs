@@ -84,7 +84,7 @@ namespace ConsoleAppMongoDB.Util
             Console.WriteLine("Nueva cuenta insertada en la colección.");
         }
 
-        public void EliminarDocumentos(string baseDeDatos, string coleccion)
+        public void EliminarDocumentos(string baseDeDatos, string coleccion, string accountId)
         {
             var mongoUrl = Environment.GetEnvironmentVariable("MONGODB_URI");
             var client = new MongoClient(mongoUrl);
@@ -93,13 +93,14 @@ namespace ConsoleAppMongoDB.Util
             // Usando la clase Account para representar un documento de cuenta bancaria
             var accountsCollection = database.GetCollection<Account>(coleccion);
             Console.WriteLine("Eliminando una cuenta...");
-            var filter = Builders<Account>.Filter.Eq(a => a.AccountId, "MDB829001337");
+            var filter = Builders<Account>.Filter.Eq(a => a.AccountId, accountId);
             accountsCollection.DeleteOne(filter);
             Console.WriteLine("Cuenta eliminada de la colección.");
         }
 
-        public void ActualizarDocumentos(string baseDeDatos, string coleccion)
+        public void ActualizarDocumentos(string baseDeDatos, string coleccion, string accountId)
         {
+            DatoFalso datoFalso = new DatoFalso();
             var mongoUrl = Environment.GetEnvironmentVariable("MONGODB_URI");
             var client = new MongoClient(mongoUrl);
             Console.WriteLine("Nos aseguramos de tener la base de datos y colección correctas:");
@@ -107,8 +108,8 @@ namespace ConsoleAppMongoDB.Util
             // Usando la clase Account para representar un documento de cuenta bancaria
             var accountsCollection = database.GetCollection<Account>(coleccion);
             Console.WriteLine("Actualizando una cuenta...");
-            var filter = Builders<Account>.Filter.Eq(a => a.AccountId, "MDB829001337");
-            var update = Builders<Account>.Update.Set(a => a.AccountHolder, "Nuevo Titular");
+            var filter = Builders<Account>.Filter.Eq(a => a.AccountId, accountId);
+            var update = Builders<Account>.Update.Set(a => a.AccountHolder, datoFalso.GeneraNombreFalso());
             accountsCollection.UpdateOne(filter, update);
             Console.WriteLine("Cuenta actualizada en la colección.");
         }

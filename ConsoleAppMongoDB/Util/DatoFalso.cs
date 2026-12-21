@@ -37,5 +37,10 @@ namespace ConsoleAppMongoDB.Util
             return cuentaFalsa;
         }
 
+        public string GeneraNombreFalso()
+        {
+            return Faker.Name.FullName();
+        }
+
     }
 }
