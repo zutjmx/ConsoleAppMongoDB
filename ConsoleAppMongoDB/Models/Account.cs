@@ -6,7 +6,7 @@ namespace ConsoleAppMongoDB.Models
     internal class Account
     {
         [BsonId]
-        [BsonRepresentation(MongoDB.Bson.BsonType.ObjectId)]
+        [BsonRepresentation(BsonType.ObjectId)]
         public string Id { get; set; } = string.Empty;
 
         [BsonElement("account_id")]

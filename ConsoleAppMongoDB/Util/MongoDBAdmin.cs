@@ -83,5 +83,49 @@ namespace ConsoleAppMongoDB.Util
             accountsCollectionBson.InsertOne(document);
             Console.WriteLine("Nueva cuenta insertada en la colección.");
         }
+
+        public void EliminarDocumentos(string baseDeDatos, string coleccion)
+        {
+            var mongoUrl = Environment.GetEnvironmentVariable("MONGODB_URI");
+            var client = new MongoClient(mongoUrl);
+            Console.WriteLine("Nos aseguramos de tener la base de datos y colección correctas:");
+            var database = client.GetDatabase(baseDeDatos);
+            // Usando la clase Account para representar un documento de cuenta bancaria
+            var accountsCollection = database.GetCollection<Account>(coleccion);
+            Console.WriteLine("Eliminando una cuenta...");
+            var filter = Builders<Account>.Filter.Eq(a => a.AccountId, "MDB829001337");
+            accountsCollection.DeleteOne(filter);
+            Console.WriteLine("Cuenta eliminada de la colección.");
+        }
+
+        public void ActualizarDocumentos(string baseDeDatos, string coleccion)
+        {
+            var mongoUrl = Environment.GetEnvironmentVariable("MONGODB_URI");
+            var client = new MongoClient(mongoUrl);
+            Console.WriteLine("Nos aseguramos de tener la base de datos y colección correctas:");
+            var database = client.GetDatabase(baseDeDatos);
+            // Usando la clase Account para representar un documento de cuenta bancaria
+            var accountsCollection = database.GetCollection<Account>(coleccion);
+            Console.WriteLine("Actualizando una cuenta...");
+            var filter = Builders<Account>.Filter.Eq(a => a.AccountId, "MDB829001337");
+            var update = Builders<Account>.Update.Set(a => a.AccountHolder, "Nuevo Titular");
+            accountsCollection.UpdateOne(filter, update);
+            Console.WriteLine("Cuenta actualizada en la colección.");
+        }
+
+        public void CrearIndice(string baseDeDatos, string coleccion)
+        {
+            var mongoUrl = Environment.GetEnvironmentVariable("MONGODB_URI");
+            var client = new MongoClient(mongoUrl);
+            Console.WriteLine("Nos aseguramos de tener la base de datos y colección correctas:");
+            var database = client.GetDatabase(baseDeDatos);
+            // Usando la clase Account para representar un documento de cuenta bancaria
+            var accountsCollection = database.GetCollection<Account>(coleccion);
+            Console.WriteLine("Creando un índice en la colección...");
+            var indexKeysDefinition = Builders<Account>.IndexKeys.Ascending(a => a.AccountHolder);
+            var indexModel = new CreateIndexModel<Account>(indexKeysDefinition);
+            accountsCollection.Indexes.CreateOne(indexModel);
+            Console.WriteLine("Índice creado en la colección.");
+        }
     }
 }
